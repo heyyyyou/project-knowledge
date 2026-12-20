@@ -307,7 +307,15 @@ test("service preset includes operations and uses the knowledge model", async (t
 	const { createdDirs, knowledgeRootAbs } = createKnowledgeScaffold({ projectRoot: root, dirs: SCAFFOLD_PRESETS.service.dirs });
 	assert.equal(createdDirs.includes("docs/project-knowledge/operations"), true);
 	assert.match(readFileSync(join(knowledgeRootAbs, "README.md"), "utf8"), /\| 部署、配置、运行与运维流程 \| `operations\/` \|/);
-	assert.equal(readFileSync(join(knowledgeRootAbs, "INDEX.md"), "utf8").includes("| 路径 |"), true);
+	const index = readFileSync(join(knowledgeRootAbs, "INDEX.md"), "utf8");
+	assert.equal(index.includes("| 路径 |"), true);
+	assert.match(index, /未写正文时不在此建链接/);
+	assert.equal(index.includes("order.md"), false);
+	const readme = readFileSync(join(knowledgeRootAbs, "README.md"), "utf8");
+	assert.match(readme, /## 从这里开始阅读/);
+	assert.ok(readme.indexOf("## 从这里开始阅读") < readme.indexOf("## 查询路径"));
+	assert.match(readme, /先用 AI 盘点当前仓库.*撰写系统总览/);
+	expectExit(await pk(t, ["check", "--", relative(root, knowledgeRootAbs)], { cwd: root }), 0);
 });
 
 test("knowledge check is scoped to the consuming project and accepts portable related forms", (t) => {

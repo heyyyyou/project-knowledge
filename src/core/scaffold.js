@@ -143,6 +143,13 @@ function buildReadmeContent(dirs, docSources) {
 
 检索入口：[INDEX.md](./INDEX.md) · 本仓适配：[project-knowledge.config.md](./project-knowledge.config.md)
 
+## 从这里开始阅读
+
+这是本项目知识区的入口，在 AI 对话中指定本区 docs/project-knowledge/README.md。
+先用 AI 盘点当前仓库、补全阅读路线并撰写系统总览，再逐步补核心流程及状态、协议等专题。
+写完一篇知识时把它接到这条路线或 INDEX；尚未核实的主题只标待写，不创建空篇。
+可参考 https://github.com/heyyyyou/project-knowledge/blob/main/docs/building-the-knowledge-base.md 。
+
 ## 查询路径
 
 | 你想回答的问题 | 先查 |
@@ -164,7 +171,7 @@ ${queryRows.join("\n")}
 function buildIndexContent() {
 	return `# 知识索引
 
-所有知识文档一张表。状态：\`active\`（已核验）| \`needs-review\`（待复核）| \`historical\`（历史）| \`待写\`（仅占行，不建空文件）。
+已写进项目的知识在下面登记。状态：\`active\`（已核验）| \`needs-review\`（待复核）| \`historical\`（历史）| \`待写\`（先在 README 的待写计划中登记，未写正文时不在此建链接）。
 
 | 路径 | 层/类型 | 主题 | 状态 | 说明 |
 |---|---|---|---|---|
@@ -183,7 +190,7 @@ function buildProjectConfigMd(knowledgeRootRel, docSources) {
 | 过程材料成稿 | 默认禁止链接 gitignore 过程区 |
 | 变更说明落点 | 无独立类型（如项目另有约定，按需填写） |
 | INDEX | 使用 |
-| 自检命令 | \`pk check\` |
+| 自检命令 | 可选；安装 CLI 后运行 \`pk check\` |
 | 代码分析工具 | 搜索 / LSP / 按本机环境 |
 `;
 }
