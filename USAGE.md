@@ -31,7 +31,7 @@ node -v
 npm install -g ./project-knowledge-0.5.0.tgz
 ```
 
-> Windows PowerShell 下如果路径带空格，请加引号，例如 `npm install -g "D:\downloads\project-knowledge-0.5.0.tgz"`。
+> Windows PowerShell 下如果路径带空格，请给安装路径加引号，例如 `npm install -g "./my downloads/project-knowledge-0.5.0.tgz"`。
 
 ### 方式 2：拿到本地源码目录或已经 clone 的仓库
 
@@ -41,8 +41,11 @@ npm install -g /path/to/project-knowledge
 
 # 开发调试：用 npm link 注册全局 pk（取消链接用 npm unlink -g project-knowledge）
 npm link
-# 从自有公开仓库的指定分支安装（本项目的个人仓库为私有，须配置对应 GitHub 授权）
+# 从本项目的公开仓库安装（npm 从 Git 地址安装需要先配置 Git 的 HTTPS 授权）
 npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main
+
+# 或直接安装默认分支的公开源码包，无需配置 Git 的远端授权
+npm install -g https://github.com/heyyyyou/project-knowledge/archive/refs/heads/main.tar.gz
 ```
 
 ### 验证安装成功
@@ -198,7 +201,7 @@ npm pack
 
 ### 方式 2：分享自己的 GitHub 仓库（协作与持续更新）
 
-本地仓库已初始化。协作时给自己或协作者授权，将更新提交到指定分支；请勿把私有访问令牌写进 remote URL 或 README：
+协作时将提交推送到指定分支。向项目贡献无需获得 `main` 写入权限；可先 fork，再在自己的分支上开发并提交 Pull Request。请勿把访问令牌写进 remote URL 或 README：
 
 ```bash
 npm test

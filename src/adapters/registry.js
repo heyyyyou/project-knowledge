@@ -19,8 +19,7 @@ const IGNORED_DOTDIRS = new Set([
 	".vscode-insiders",
 	".idea",
 	".project-knowledge",
-	".github", // handled explicitly by copilot
-	".config", // scanned separately one level deeper
+	".github", // known GitHub Copilot convention (explicit adapter entry)
 ]);
 
 /**

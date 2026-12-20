@@ -18,7 +18,17 @@ npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main
 pk version
 ```
 
-新建仓库为**私有仓库**，只有有权限的 GitHub 账号才能拉取；若为本机或其他机器配置了 HTTPS 登录，请确保 Git 凭据也对该仓库有效。也可从已授权的本地 clone 安装：
+仓库设为**公开仓库**后，npm 从 Git 地址安装通常需要本地 Git 的 HTTPS 凭据。可先运行 `gh auth login`，再为 Git 配置凭据；也可以直接把默认分支的源码包安装到全局：
+
+```bash
+gh auth setup-git
+npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main
+
+# 无需本地 Git 凭据：直接安装默认分支的源码包
+npm install -g https://github.com/heyyyyou/project-knowledge/archive/refs/heads/main.tar.gz
+```
+
+也可以先 clone 再安装：
 
 ```bash
 git clone https://github.com/heyyyyou/project-knowledge.git
@@ -59,7 +69,7 @@ npm pack --dry-run       # 查看离线包清单，不依赖外部 registry
 ## 自动扫描机制
 
 1. **主流注册表**（13 个）：`cursor` / `claude` / `agents` / `codex` / `opencode` / `windsurf` / `copilot` / `gemini` / `cline` / `roo` / `trae` / `kiro` / `pi`。  
-2. **动态扫描**：自动发现项目根与用户目录下任何含 `skills/` 或 `agent/skills/`（及 `~/.config/<name>/skills/`）的未知 Agent（例如本机 `.workbuddy/skills`、`.zcode/skills`），标记 `[scanned]` 并可直接选用。  
+2. **动态扫描**：自动发现项目根与用户目录下任何含 `skills/` 或 `agent/skills/`（及 `~/.config/<name>/skills/`）的未知 Agent，标记 `[scanned]` 并可直接选用。  
 3. **自定义兜底**：`--target <dir>` 或交互菜单 `[c]` 输任意目录，记录到 `.project-knowledge/config.json`，`update` / `uninstall` / `doctor` 自动追踪。  
 4. **纯终端 / 无 Agent**：`--agent none`（或菜单选 `0`）+ `pk prompt init [--full|--paths]` + `pk check`。
 
