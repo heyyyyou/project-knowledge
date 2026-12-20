@@ -1,4 +1,4 @@
-# project-knowledge (`pk`) 使用与分享说明
+# project-knowledge (`pk`) 使用说明
 
 `pk` 是一个本地命令行工具，内置一套跨工具的**项目知识库规范与模板**。它帮你：
 
@@ -25,9 +25,9 @@ node -v
 
 ## 二、安装（拿到工具后第一步）
 
-从 GitHub 获取请先看 [README 的安装步骤](README.md#github-获取与安装)。以下是离线包、本地工作副本和其他分发形式的安装方式。
+从 GitHub 获取请先看 [README 的安装步骤](README.md#github-获取与安装)。以下是离线包和本地工作副本的安装方式。
 
-### 方式 1：拿到单个 `.tgz` 压缩包（最常用）
+### 离线包安装
 
 ```bash
 npm install -g ./project-knowledge-0.5.0.tgz
@@ -35,7 +35,7 @@ npm install -g ./project-knowledge-0.5.0.tgz
 
 > Windows PowerShell 下如果路径带空格，请给安装路径加引号，例如 `npm install -g "./my downloads/project-knowledge-0.5.0.tgz"`。
 
-### 方式 2：拿到本地源码目录或已经 clone 的仓库
+### 本地源码或 Git 仓库安装
 
 ```bash
 # 本地目录直接装
@@ -180,64 +180,36 @@ pk prompt init --paths      # 查看本地规范和工作流文件的绝对路�
 
 发版（维护者）：先运行 `npm test` 和 `npm pack --dry-run`，更新 `package.json` 版本与验证信息后，提交并推送一个版本标签（如 `v0.5.0`）。重跑 `npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main` 或指定标签即可更新全局 CLI；各业务项目再执行 `pk update` 刷新 Skill 文件。
 
-以下为离线分享和可选的其他分发方式。
+### 离线包：本地打包与安装
 
-### 方式 1：发单个 `.tgz` 离线包（无需外部服务）
-
-在源码仓库根目录执行打包：
+在源码仓库根目录执行打包，生成的 `.tgz` 可在自己的电脑上离线安装或归档：
 
 ```bash
 npm pack
 ```
 
-当前目录会生成一个单文件：`project-knowledge-0.5.0.tgz`（包含 CLI、全部 Skill 文件和顶层 README/USAGE）。生成物已被 Git 忽略，不应提交；发布包内容可用 `npm pack --dry-run` 核对。
+当前目录会生成 `project-knowledge-0.5.0.tgz`（包含 CLI、全部 Skill 文件和文档）。生成物已被 Git 忽略，不应提交；发布包内容可用 `npm pack --dry-run` 核对。
 
-直接把这一个 `.tgz` 文件通过微信 / 飞书 / 邮件 / 内网网盘发给同事即可。
+在自己的电脑上安装并验证：
 
-**你可以直接把下面这段话连同 `.tgz` 发给对方：**
+1. 安装：`npm install -g ./project-knowledge-0.5.0.tgz`
+2. 验证：`pk version`
+3. 按 [任意项目使用指南](docs/using-in-your-project.md) 将 Skill 接入现有 AI，再下发理解、建档或更新任务。
+4. 日常校验：`pk check`；查看项目状态：`pk status`；查看命令：`pk help`。
 
-> 这是项目知识库初始化工具 `pk`（需要 Node.js >= 18，无需联网）。安装和用法：
-> 1. 安装：`npm install -g ./project-knowledge-0.5.0.tgz`
-> 2. 验证：`pk version`
-> 3. 到你的项目根目录执行：`pk init`（按提示选你用的 AI 工具和目录预设，选完直接把知识库结构建好）
-> 4. 日常校验：`pk check` / 查看状态：`pk status` / 帮助：`pk help`
+### 公开仓库：克隆与安装
 
-### 方式 2：分享自己的 GitHub 仓库（协作与持续更新）
-
-协作时将提交推送到指定分支。向项目贡献无需获得 `main` 写入权限；可先 fork，再在自己的分支上开发并提交 Pull Request。请勿把访问令牌写进 remote URL 或 README：
-
-```bash
-npm test
-git add .
-git commit -m "fix: describe the change"
-git push -u origin main
-```
-
-同事安装（或日后升级）只需一条命令：
+在任意电脑克隆公开的源码仓库，然后在本机安装：
 
 ```bash
 git clone https://github.com/heyyyyou/project-knowledge.git
 npm install -g ./project-knowledge
 ```
 
-### 方式 3：发到公司内网 npm 私服（Verdaccio / Nexus / GitLab Registry）
+### 本机升级与维护
 
-仅当你希望发到 npm 私服时，先确认包名与目标 registry 的命名空间和权限。本项目的 `private` 未启用，指定私有 registry 不会代替 npm 登录：
-
-```bash
-npm publish --registry https://your-internal-npm-registry/
-```
-
-同事只需：
-
-```bash
-npm install -g project-knowledge --registry https://your-internal-npm-registry/
-```
-
-### 日后发新版本时，接收方怎么升级？
-
-1. 更新全局命令行：重跑一遍 `npm install -g ./project-knowledge-<新版本>.tgz`（或 `npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main`）。
-2. 在各业务项目里运行 `pk update --scope project`（用户级安装加 `--scope user`）安全更新 Skill。先检查 `--dry-run`；不影响业务知识正文。代码修改后的业务知识更新由 AI 的 `update` 工作流完成。
+1. 更新全局命令行：重装离线包或公开仓库的新版本，例如 `npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main`。
+2. 在已有 Agent Skill 的业务项目里运行 `pk update --scope project`（用户级安装加 `--scope user`）更新 Skill。先检查 `--dry-run`；不影响知识正文。仅按 `pk prompt` 使用规则时，重新获取公开仓库的新版规则即可；代码修改后的知识更新由 AI 的 `update` 工作流完成。
 
 ---
 
