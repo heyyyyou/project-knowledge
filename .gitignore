@@ -1,0 +1,35 @@
+# Dependencies and local tooling
+node_modules/
+vendor/
+.pk-test/
+
+# Generated packages, logs and coverage
+*.tgz
+coverage/
+*.log
+
+# Python bytecode (the lint script does not require Python)
+__pycache__/
+*.py[cod]
+
+# Local machine state and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Knowledge bases belong to the consuming projects, not this toolkit.
+# Keep intentional demo fixtures under test/ if needed.
+.project-knowledge/
+docs/project-knowledge/
+
+# Never commit upstream package archives or extracted tarballs.
+package/
+npm-debug.log*

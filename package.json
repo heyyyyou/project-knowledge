@@ -1,0 +1,45 @@
+{
+  "name": "project-knowledge",
+  "version": "0.5.0",
+  "description": "Portable CLI and multi-agent skill for evidence-based project knowledge bases",
+  "type": "module",
+  "bin": {
+    "pk": "./bin/pk.js"
+  },
+  "directories": {
+    "test": "test"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skill",
+    "USAGE.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heyyyyou/project-knowledge.git"
+  },
+  "homepage": "https://github.com/heyyyyou/project-knowledge#readme",
+  "bugs": {
+    "url": "https://github.com/heyyyyou/project-knowledge/issues"
+  },
+  "scripts": {
+    "pk": "node ./bin/pk.js",
+    "pack:local": "npm pack",
+    "test": "node --test",
+    "prepack": "npm test"
+  },
+  "keywords": [
+    "project-knowledge",
+    "agent-skills",
+    "documentation",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
