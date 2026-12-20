@@ -4,9 +4,11 @@
 
 ## 把 Skill 装给不同的 AI
 
+先确认本机安装过 CLI（见 [安装方式](#安装方式)），再进入**业务项目根目录**安装 Skill：
+
 `pk` 本身不调用模型。安装后必须在能访问业务项目的 AI 里发起任务，才能按规则进行分析、写文档与更新。`pk init` 安装工作流、模板和校验脚本；骨架是另一项可选项。安装位置决定对应客户端是否能用 Skill 自动发现，并不表示其他客户端也一定读取这个目录。
 
-以下命令在**业务项目根目录**执行；已有 `pk` 时无需重复装 CLI：
+已有 `pk` 时无需重复装 CLI：
 
 ```bash
 cd <你的项目目录>
@@ -15,12 +17,13 @@ pk init --agent agents --no-scaffold    # 支持 .agents/skills 的客户端
 pk init --agent codex --no-scaffold     # Codex CLI：.codex/skills/project-knowledge
 pk init --agent cursor --no-scaffold    # Cursor：.cursor/skills/project-knowledge
 pk init --agent claude --no-scaffold    # Claude Code：.claude/skills/project-knowledge
+pk init --agent copilot --no-scaffold   # GitHub Copilot：.github/skills/project-knowledge
 
-pk init --agent cursor --scope user     # 用户级，其他遵循该目录规则的 Cursor 项目也可使用
-pk init --agent codex --scope user --no-scaffold
+pk init --agent cursor --scope user     # 用户级；其他遵循该目录规则的 Cursor 项目也可使用
+pk init --agent codex --scope user --no-scaffold   # 用户级安装且不建知识区骨架
 ```
 
-不确定选哪个 `--agent` 时，可在业务项目根目录运行 `pk init` 看发现的工具；`a` 展开已知工具，`c` 指定自己产品确认的目录。产品支持通用 Skills 时也可导入 [Skill 目录](../skill/README.md)。自定义 `--target` 只保证写入该位置；不保证客户端会扫描。
+不确定选哪个 `--agent` 时，可在业务项目根目录运行 `pk init` 看发现的工具；`a` 展开已知工具，`c` 指定自己产品确认的目录。产品支持通用 Skills 时也可导入 [Skill 目录](../skill/README.md)，或者按 [手动导入说明](standalone-skill.md) 操作。自定义 `--target` 只保证写入该位置；不保证客户端会扫描。
 
 ## 命令行与 AI 工作流的分工
 
@@ -28,7 +31,9 @@ pk init --agent codex --scope user --no-scaffold
 
 ## 安装方式
 
-从 GitHub 获取 CLI 需要 Node.js **18 或更高版本**，从 Git 地址获取时需要 Git。命令行安装的全局前缀要位于 `PATH`。公开仓库可用默认分支源码包安装，不依赖 Git 登录：
+先安装运行时与 CLI，**再**进入自己的项目执行上面的 `pk init --agent …`。项目根目录不是 `project-knowledge` 源码目录；这条命令只在所选客户端被支持的目录放入 Skill，不创建知识正文。
+
+需要 [Node.js](https://nodejs.org/) **18 或更高版本**，`npm` 随 Node.js 提供。从公开仓库的源码包安装不需要 Git；命令行安装的全局前缀要位于 `PATH`：
 
 ```bash
 npm install -g https://github.com/heyyyyou/project-knowledge/archive/refs/heads/main.tar.gz

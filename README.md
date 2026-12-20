@@ -30,14 +30,29 @@
 - **从这里开始：** [用 AI 和文档体系搭建项目知识](docs/building-the-knowledge-base.md) —— 每一步做什么、文档如何组织、怎样验收和维护，以及可以直接交给 AI 的提示。
 - **细节参考：** [知识类型与适用场景](skill/references/knowledge-model.md) · [阅读层级、关联与索引](skill/references/layer-and-index.md)。
 
-## 怎么使用这套方法
+## 安装
 
-方法是一套 `project-knowledge` Skill。让能访问自己项目的 AI 使用它，就可以在 AI 对话里“盘点这个项目”“理解这条流程”“把刚才核实的内容整理成文档”或“这次改动影响了哪些知识”。**规则装在 AI 里，知识留在每个业务项目里。**
+这套方法通过 `project-knowledge` Skill 交给 AI 使用：它可以梳理项目、理解流程、整理文档，也能根据变更复核已有知识。**Skill 是给 AI 的规则，文档体系保存在你自己的项目里。**
 
-- 使用支持 Agent Skills 的 AI，例如 Cursor、Claude Code 或 Codex CLI：从 [Skill 目录](skill/README.md) 获取工作流和模板，或安装本项目的 CLI 后把它装进自己使用的工具。其余工具可 [单独导入 Skill](docs/standalone-skill.md)，不要求安装命令行。
-- 使用其他能读写项目的 AI：可按 [对应工作流的完整提示](docs/ai-usage.md) 发起对话。没有项目文件访问权时，AI 只能帮助你讨论已经提供的材料。
+### 推荐方式：安装 CLI，再把 Skill 装进正在用的 AI
 
-不需要先执行任何知识维护命令，也不必先创建空的知识目录：在业务项目中安装或导入 Skill 后，就可以请 AI 先盘点、再写第一篇。`pk` 是可选辅助，简化的安装与使用入口见 [命令行工具说明](docs/commands.md)。需要时它可以安装 Skill、提供目录骨架、检查本地引用，并维护工具副本；它不会自行理解项目或撰写知识。
+需要 [Node.js 18 或更高版本](https://nodejs.org/)；下面的源码包安装不需要 Git 登录。先把工具装到本机，再给业务项目选一次 AI：
+
+```bash
+npm install -g https://github.com/heyyyyou/project-knowledge/archive/refs/heads/main.tar.gz
+pk version
+
+cd <你的业务项目>
+pk init --agent codex --no-scaffold    # Codex CLI；使用 Cursor 可改为 cursor，Claude Code 改为 claude
+```
+
+安装成功后，在业务项目里打开对应的 AI。可用“用 `project-knowledge` 先只读盘点这个项目，给我一份接入方案，暂不建文件”开始。**这一步只安装 Skill，不建立知识正文；AI 随后才会根据项目提出方案并写文档**。其他工具、用户级安装以及跳过交互的方式见 [完整安装与工具说明](docs/commands.md)。
+
+### 不安装 CLI：在你的 AI 工具里导入 Skill
+
+不能运行命令也可以直接使用。在 **AI 产品支持导入 Skills** 时，取得整个 [skill 目录](https://github.com/heyyyyou/project-knowledge/tree/main/skill)，通过产品的导入功能加入，或放到该产品确认支持的技能目录（例如 `.agents/skills/project-knowledge/`）。不要只复制 `SKILL.md`；[手动导入步骤](docs/standalone-skill.md) 写明要保留哪些文件、怎样确认触发。
+
+若助手既不识别 Skills，也不支持命令行或文件工具，可以让它帮助讨论你提供的项目材料；它不会因此获得本地仓库访问权，也不能自动把整理结果写入你的项目。
 
 更多按任务整理的示例见 [AI 对话与维护手册](docs/ai-usage.md) 和 [使用与命令参考](USAGE.md)。
 

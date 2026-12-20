@@ -2,7 +2,7 @@
 
 适用：用户或 AI 不能执行 Node.js/命令，但可以在编辑器或支持 Agent Skills 的助手导入一个 Skill；也可以手工把 `skill/` 放进被认可的 Skills 目录。这里不带 `pk` 的自动安装/卸载、知识库专用检查命令；使用 AI 的读取和普通 Markdown 编辑能力，由你手动核对引用。
 
-1. 在可见的 [项目主页](https://github.com/heyyyyou/project-knowledge) 下载源码。本地已有工具安装的话，`pk where` 的 `skillRoot` 就是规范目录。请保留 **整个 `skill/` 目录**，不要只复制一个 `SKILL.md`。
+1. 在可见的 [项目主页](https://github.com/heyyyyou/project-knowledge) 下载源码，或从本地工具安装位置取得 Skill（本地安装时可用 `pk where` 查找 `skillRoot`）。请保留 **整个 `skill/` 目录**，不要只复制一个 `SKILL.md`。
 2. 把目录放到你的 AI 产品实际支持的 Skills 路径（例如支持通用 Agent Skills 的项目可考虑 `.agents/skills/project-knowledge/`），或使用它的“导入 Skill”界面。该产品是否支持自动发现、是否必须打包为 ZIP、是否重启后才生效，以该产品版本为准。
 3. 在需要使用的**业务项目**里打开 AI。建议先按 [用文档体系搭建整个项目的知识](building-the-knowledge-base.md) 安排阅读路线和首批主题，再逐步深入。可以先用下面的只读理解示例：
 
