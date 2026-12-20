@@ -24,7 +24,7 @@
 
 ## 步骤
 
-1. 跑机械自检（本仓 `check-pk-docs` 或 Skill `scripts/check-knowledge-docs.mjs`）。  
+1. 跑机械自检（安装 CLI 时用 `pk check`，或 Skill 的 `scripts/check-knowledge-docs.mjs`）。  
 2. 读 INDEX：active / needs-review / 待写 / historical 分布。  
 3. 抽查高价值篇（跨模块 Flow、State 写入者、排障入口）——**对代码**，不凭印象。  
 4. 抽查层间引用：前端↔runtime、playbook↔flow。  

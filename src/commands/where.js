@@ -11,6 +11,9 @@ export function runWhere() {
 	const projectRoot = resolve(process.cwd());
 	console.log(`packageRoot: ${packageRoot}`);
 	console.log(`skillRoot:   ${skillRoot}`);
+	if (existsSync(join(skillRoot, "SKILL.md"))) {
+		console.log(`skillEntry:  ${join(skillRoot, "SKILL.md")}`);
+	}
 
 	const all = detectAgents(projectRoot);
 	const detected = all.filter((a) => a.detected);

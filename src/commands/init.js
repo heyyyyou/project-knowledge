@@ -54,10 +54,13 @@ function printNonInteractiveHint(options) {
 	console.error(`All supported ids: ${options.map((o) => o.id).join(", ")}`);
 	console.error("Special values:");
 	console.error("  --agent all          install to all detected/scanned agents");
-	console.error("  --agent none         CLI/config only (no agent directory created)");
+	console.error("  --agent none         No Skill copy (--no-scaffold: project config only)");
 	console.error("  --target <dir>       install to any custom skill directory");
 	console.error("Optional scaffold flags:");
 	console.error("  --scaffold [--knowledge-root docs/project-knowledge] [--preset minimal|standard|service|frontend|a,b]");
+	console.error("Next: open the consuming project and ask your AI to use project-knowledge.");
+	console.error("  For compatible AI clients: install the Skill with --agent or --target.");
+	console.error("  Other project-capable AI: pk prompt understand --full (output is AI guidance).");
 }
 
 export async function runInit(argv) {

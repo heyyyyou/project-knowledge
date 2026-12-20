@@ -24,7 +24,7 @@ export const SCAFFOLD_PRESETS = {
 	service: {
 		id: "service",
 		label: "Backend / CLI / MCP 服务",
-		dirs: ["architecture", "runtime", "protocols", "troubleshooting"],
+		dirs: ["architecture", "runtime", "protocols", "troubleshooting", "operations"],
 	},
 	frontend: {
 		id: "frontend",
@@ -97,11 +97,17 @@ function buildReadmeContent(dirs, docSources) {
 	if (topDirs.includes("runtime")) {
 		queryRows.push("| 调用链、状态机、关键运行机制 | `runtime/` |");
 	}
+	if (topDirs.includes("operations")) {
+		queryRows.push("| 部署、配置、运行与运维流程 | `operations/` |");
+	}
 	if (topDirs.includes("protocols")) {
 		queryRows.push("| API、事件、消息字段与本侧协议行为 | `protocols/` |");
 	}
 	if (topDirs.includes("frontend")) {
 		queryRows.push("| 前端组件地图、实现模式、纯 UI 链路 | `frontend/` |");
+	}
+	if (topDirs.includes("operations")) {
+		queryRows.push("| 部署、配置、运行与运维流程 | `operations/` |");
 	}
 	if (topDirs.includes("troubleshooting")) {
 		queryRows.push("| 排查顺序与历史故障根因 | `troubleshooting/` |");

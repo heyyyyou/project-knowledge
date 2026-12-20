@@ -147,10 +147,6 @@ export function applyInstall(installDir, plan, { scope, agent, dryRun = false } 
 		};
 	}
 
-	if (plan.hasConflicts && writes.length === 0 && plan.actions.every((a) => a.op !== "write")) {
-		// only conflicts / skips — still refresh manifest for skips
-	}
-
 	mkdirSync(installDir, { recursive: true });
 	for (const a of writes) {
 		const abs = join(installDir, a.rel);

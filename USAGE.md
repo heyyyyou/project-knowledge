@@ -1,9 +1,11 @@
 # project-knowledge (`pk`) 使用与分享说明
 
-`pk` 是一个本地命令行工具，内置一套跨工具的**项目知识库规范与模板**。它帮你做两件事：
+`pk` 是一个本地命令行工具，内置一套跨工具的**项目知识库规范与模板**。它帮你：
 
-1. 把知识库目录骨架（`README.md`、`INDEX.md`、`project-knowledge.config.md` 和子目录）一键建好，不依赖打开 AI 对话。
-2. 把对应的 Skill 规则装进你本机在用的 AI 编程工具（Cursor、Claude Code、Codex、Windsurf、Trae 等，也支持纯终端），并负责后续安全升级与校验。
+1. 把 Skill 安装给当前项目或用户下实际支持的 AI；同一套规则也适用于其他项目。没有自动发现时，用 `pk prompt` 提供指引。
+2. 按需生成知识目录骨架、登记项目，提供安装/更新的保护与 Markdown 基础校验。
+
+**真正理解和写知识的是 AI。** 安装 CLI/Skill 不会自动分析代码、改写业务文档或创建知识库正文。在业务项目里完成安装后该说什么、怎么批准与更新，先看 [在任意项目中使用](docs/using-in-your-project.md)。不想装 CLI 的可看 [单独导入 Skill](docs/standalone-skill.md)。
 
 ---
 
@@ -69,19 +71,19 @@ pk version
 pk init
 ```
 
-命令行会自动做两件事：
+命令行会按需做两件事（骨架与项目配置仅在当前业务项目缺少知识区时选择创建）：
 
 1. **扫描本机和当前项目里的 AI 工具**（内置 13 个主流工具，同时自动发现其他 `.<tool>/skills` 目录）：
    - 输入序号选择要安装的工具，多个用逗号隔开（如 `1,2`）
    - 输入 `0`：不装到任何 AI 工具（纯终端使用）
    - 输入 `c`：手动输入任意自定义 Skill 目录
-   - 输入 `a`：展开全部支持的 13 个工具列表
-2. **询问是否直接建立知识库目录骨架**（如果项目里还没有知识库）：
+   - 输入 `a`：展开可指定的工具列表
+2. **可选建立知识库目录骨架**（已有知识区则跳过）：
    - 确认后可选知识库根目录（默认 `docs/project-knowledge`）
    - 可选 4 套预设或手输目录名：
      - `1` 极简（仅入口文件，不预建空子目录）
      - `2` 通用四层（`architecture` / `runtime` / `troubleshooting` / `evolution`）
-     - `3` 服务端项目（`architecture` / `runtime/flows` / `runtime/protocols` / `troubleshooting` / `operations`）
+     - `3` 服务端项目（`architecture` / `runtime` / `protocols` / `troubleshooting` / `operations`）
      - `4` 前端项目（`architecture` / `frontend` / `runtime` / `troubleshooting`）
      - 或直接输入逗号分隔的目录名，例如 `architecture,data,troubleshooting`
 
@@ -97,7 +99,7 @@ your-project/
     └── <你选的子目录>/
 ```
 
-> 骨架建好后立即可以通过 `pk check` 检查。它**只建结构和入口文件，不会编造业务文档**，也不会覆盖任何已存在的文件。
+> 骨架建好后可通过 `pk check` 做基础检查。它**不会编造或分析业务文档**，也不会覆盖已有文件。`INDEX.md` 的链接示例可能是模板用词；`pk check` 会提示 `待写` 对应文件未建，可在写完真实文档后登记。**安装 Skill 不等于已初始化业务知识，建好骨架也不等于已有可复用的正文。**
 
 ### 场景 B：一条命令跳过交互（适合脚本或熟悉参数后）
 
@@ -123,7 +125,7 @@ pk init --agent cursor --scaffold --dry-run
 
 - `pk` 会自动检测到已有知识库（有入口文件和正文文档），**跳过建骨架步骤，绝不覆盖已有内容**，只补装 Skill 并把现有路径登记到 `.project-knowledge/config.json`。
 
-### 场景 D：给用户全局安装 Skill（所有项目共用）
+### 场景 D：给用户级安装 Skill（在有此规则的项目中共用）
 
 不想在每个项目下放一份 Skill 文件，可以装到本机用户目录（例如 `~/.cursor/skills/project-knowledge`）：
 
@@ -133,17 +135,18 @@ pk init --scope user
 pk init --agent cursor,claude --scope user
 ```
 
-`--scope user` 的交互菜单仍会扫描本机，不会自动给所有 Agent 复制文件；无交互环境请指定 `--agent` 或 `--target`。
+`--scope user` 的交互菜单仍会扫描本机，不会自动给所有 Agent 复制文件；无交互环境请指定 `--agent` 或 `--target`。只有实际使用该 Skill 的 AI 才会尝试按规则分析，且以当前所在项目的配置和数据为准。不保证所有客户端从任意目录装载规则。详见 [安装与已有知识库](docs/usage-guide.md#pk-init-安装-skill-与建骨架的区别)。
 
 ### 场景 E：不用 AI IDE，纯终端或搭配网页版大模型
 
 ```bash
 pk init --agent none --scaffold
-pk prompt init --paths    # 查看本地规范与模板文件的绝对路径
-pk prompt document --full # 输出完整工作流规则，可直接贴给任意 AI 工具
+pk prompt understand --full # 把完整工作流规则贴给有当前项目访问权限的 AI
+pk prompt update --full     # 把更新知识文档的指引贴给 AI，不自动改知识
+pk prompt init --paths      # 查看本地规范和工作流文件的绝对路径
 ```
 
-可用工作流名称：`init` / `understand` / `document` / `update` / `incident` / `review` / `status`。
+`pk prompt` 只生成文本，不自己运行 AI 或自动写进某个聊天窗口。可用名称：`init` / `understand` / `document` / `update` / `incident` / `review` / `status`；[常用流程和粘贴方式](docs/using-in-your-project.md#其他任意-ai-助手从-pk-prompt-开始)。
 
 ---
 
@@ -152,12 +155,12 @@ pk prompt document --full # 输出完整工作流规则，可直接贴给任意 
 | 命令 | 做什么 |
 |---|---|
 | `pk init` | 扫描 AI 工具 + 安装 Skill +（可选）直接建知识库骨架 |
-| `pk status` | 查看当前项目知识库状态（未初始化 / 已建骨架 / 已初始化及文档数） |
-| `pk check` | 检查知识库文档格式、索引链接和必填项（可接入 CI 或 git hook） |
+| `pk status` | 查看当前业务项目知识标记、骨架与正文数量、项目级 Skill 安装情况 |
+| `pk check [知识区根]` | 检查文档格式、缺失的本地引用、定位标题和可读性；不核验代码与语义；配置登记了根之外可用 `-- <目录>` 明确传入 |
 | `pk doctor` | 体检：检查 CLI 版本、已安装的 Skill 完整性、是否有本地修改冲突 |
-| `pk update` | 安全升级项目里已装的 Skill（跳过被你手改过的文件，加 `--force` 强制覆盖） |
+| `pk update --scope project` | 用当前 `pk` 的内置 Skill 安全更新已装副本，保留手改文件；与 AI 的 `update` 工作流不同 |
 | `pk uninstall` | 卸载本项目里的 Skill（只删未修改的托管文件，**绝不删知识库文档**） |
-| `pk prompt [workflow]` | 输出指定工作流的路径或完整指引 |
+| `pk prompt [workflow] --full` | 给有文件访问权的 AI 提供可解释的完整工作流指引 |
 | `pk where` | 查看当前 `pk` CLI 和内置 Skill 文件的本机安装路径 |
 | `pk version` / `pk help` | 查看版本号 / 命令帮助 |
 
@@ -234,7 +237,7 @@ npm install -g project-knowledge --registry https://your-internal-npm-registry/
 ### 日后发新版本时，接收方怎么升级？
 
 1. 更新全局命令行：重跑一遍 `npm install -g ./project-knowledge-<新版本>.tgz`（或 `npm install -g git+https://github.com/heyyyyou/project-knowledge.git#main`）。
-2. 在各业务项目里运行 `pk update`，安全更新项目里的 Skill 模板文件（不影响已写好的知识库文档）。
+2. 在各业务项目里运行 `pk update --scope project`（用户级安装加 `--scope user`）安全更新 Skill。先检查 `--dry-run`；不影响业务知识正文。代码修改后的业务知识更新由 AI 的 `update` 工作流完成。
 
 ---
 
@@ -248,7 +251,7 @@ npm 全局 bin 目录未加入系统 `PATH`。查看全局前缀：
 npm prefix -g
 ```
 
-把输出路径（Windows 上通常是 `C:\Users\<用户名>\AppData\Roaming\npm`；macOS/Linux 通常是 `<prefix>/bin`）加入环境变量 `PATH`，重开终端即可。
+把 `npm prefix -g` 的输出加入环境变量 `PATH`（Windows 全局 bin 通常使用该目录，macOS/Linux 通常是 `<prefix>/bin`），重开终端即可。**已安装的 Skill 不会让任意 AI 自动理解一个新项目**：还需该 AI 能读取项目，并遵循 Skill 或 `pk prompt --full` 的流程。
 
 ### 2. Windows PowerShell 提示 `无法加载文件 pk.ps1，因为在此系统上禁止运行脚本`
 

@@ -60,7 +60,9 @@ export function parseArgs(argv) {
 			if (!v) throw new Error("--knowledge-root requires a path");
 			flags.knowledgeRoot = v;
 		} else if (a.startsWith("--knowledge-root=")) {
-			flags.knowledgeRoot = a.slice(17);
+			const v = a.slice(17);
+			if (!v) throw new Error("--knowledge-root requires a path");
+			flags.knowledgeRoot = v;
 		} else if (a === "--preset") {
 			const v = argv[++i];
 			if (!v) throw new Error("--preset requires a value");

@@ -18,16 +18,31 @@ export async function main(argv) {
 		case "--help":
 			runHelp();
 			return;
+		case "prompt":
+			if (rest.some((arg) => arg === "--help" || arg === "-h")) {
+				runHelp("prompt");
+				return;
+			}
+			runPrompt(rest);
+			return;
+		case "init":
+			if (rest.some((arg) => arg === "--help" || arg === "-h")) {
+				runHelp("init");
+				return;
+			}
+			await runInit(rest);
+			return;
+		case "update":
+			if (rest.some((arg) => arg === "--help" || arg === "-h")) {
+				runHelp("update");
+				return;
+			}
+			runUpdate(rest);
+			return;
 		case "version":
 		case "-V":
 		case "--version":
 			console.log(toolkitVersion());
-			return;
-		case "init":
-			await runInit(rest);
-			return;
-		case "update":
-			runUpdate(rest);
 			return;
 		case "uninstall":
 			runUninstall(rest);
@@ -40,9 +55,6 @@ export async function main(argv) {
 			return;
 		case "check":
 			runCheck(rest);
-			return;
-		case "prompt":
-			runPrompt(rest);
 			return;
 		case "where":
 			runWhere();

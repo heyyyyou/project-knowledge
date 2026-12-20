@@ -13,6 +13,7 @@
     "bin",
     "src",
     "skill",
+    "docs",
     "USAGE.md"
   ],
   "engines": {
