@@ -7,6 +7,20 @@
 
 **真正理解和写知识的是 AI。** 安装 CLI/Skill 不会自动分析代码、改写业务文档或创建知识库正文。在业务项目里完成安装后该说什么、怎么批准与更新，先看 [在任意项目中使用](docs/using-in-your-project.md)。不想装 CLI 的可看 [单独导入 Skill](docs/standalone-skill.md)。
 
+**只想先试理解、再写一篇、以后再更新？** 在业务项目的 AI 会话中依次使用下面的说法；`understand`、`document`、`update` 是 Skill 工作流，无需先把它们变成终端命令。完整示例见 [AI 对话与维护手册](docs/ai-usage.md)。
+
+| Skill / AI 工作流 | 触发用的话 | 实际产出 |
+|---|---|---|
+| `init` | “用 `project-knowledge` 的 `init` 盘点仓库，给我目录提案和 3–8 篇优先知识主题，先别写文件。” | 适配已有文档的接入计划；是否建目录仍由你决定 |
+| `understand` | “用 `understand` 理解当前项目【登录流程】，只读，给我事实/未知、调用链与代码定位，不要修改文件。” | 对话里的有证据分析，先不必建立知识库 |
+| `document` | “把刚理解的【登录流程】用 `document` 写到【批准的路径】，只写已核实的机制并登记 INDEX。” | 实际知识正文、代码定位、核验范围；只在批准后写入 |
+| `update` | “用 `update` 对照本次修改的代码，列出哪些知识文档/章节需要复核。先给清单，不要改。” | 有依据的影响清单；确认范围后批准改对应知识 |
+| `review` | “用 `review` 抽查【知识区】和当前代码是否一致，报告过时事实、缺失证据、重复内容。” | 知识质量审查；`pk check` 只是其中的基础格式和引用检查 |
+| `incident` | “用 `incident` 整理一次真实故障，标注已证实根因、排除的假设和回归证据，写前确认允许的路径。” | 故障记录、修复及复用的排查线索 |
+| `status` | “用 `status` 看已有知识、待复核和缺口，建议下一步。先只读。” | 覆盖与维护重点；不放任一份空模板来冲篇数 |
+
+若 AI 没有自动读取规则：`pk prompt understand --full` 或 `pk prompt update --full` 会输出对应入口和完整规则；把它贴入自己的 AI 对话会话语境并指出当前业务项目，详见 [指令粘贴和权限](docs/ai-usage.md#如何提供-pk-prompt-的文本)。**本工具不自行调用 AI，不会自动生成知识的更新摘要，也不能代替代码与文档的真实变更。** 没有 GitHub 登录也可离线安装和使用；没有可访问代码的 AI，不能自动跟踪本项目后续的改动。
+
 ---
 
 ## 一、环境要求
@@ -25,7 +39,7 @@ node -v
 
 ## 二、安装（拿到工具后第一步）
 
-从 GitHub 获取请先看 [README 的安装步骤](README.md#github-获取与安装)。以下是离线包和本地工作副本的安装方式。
+从 GitHub 获取请先看 [README 的安装步骤](README.md#安装与接入)。以下是离线包和本地工作副本的安装方式。
 
 ### 离线包安装
 
@@ -143,10 +157,18 @@ pk init --agent cursor,claude --scope user
 pk init --agent none --scaffold
 pk prompt understand --full # 把完整工作流规则贴给有当前项目访问权限的 AI
 pk prompt update --full     # 把更新知识文档的指引贴给 AI，不自动改知识
+pk prompt document --full   # 把新建项目知识文档的规则贴给具备读写权限的 AI
 pk prompt init --paths      # 查看本地规范和工作流文件的绝对路径
 ```
 
 `pk prompt` 只生成文本，不自己运行 AI 或自动写进某个聊天窗口。可用名称：`init` / `understand` / `document` / `update` / `incident` / `review` / `status`；[常用流程和粘贴方式](docs/using-in-your-project.md#其他任意-ai-助手从-pk-prompt-开始)。
+
+例如，粘贴 `pk prompt update --full` 的输出后，再追加：
+
+```text
+以下才是本次任务：请检查当前项目刚改过的【模块】对已有知识的影响。
+先只列相关文档、拟改章节和依据，暂不修改。我要更新的是知识正文，不是 Skill。
+```
 
 ---
 

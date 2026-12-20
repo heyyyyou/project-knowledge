@@ -64,7 +64,8 @@
 确认后再：
 
 ```text
-按理解结果 document 到 <路径>，允许写入这一篇。
+按刚才 understand 的理解结果，用 document 写到 docs/project-knowledge/runtime/flows/登录流程.md，
+只允许写这一篇并登记 INDEX；只写已证实的机制，未知部分保留 needs-review。
 ```
 
 ### 改代码之后
@@ -73,7 +74,12 @@
 用 project-knowledge update：根据本次 diff 出知识影响清单，先不要改文件。
 ```
 
-看清单后再授权：`按清单更新第 2、3 项`。
+看清单后再授权，例如：
+
+```text
+同意更新清单第 2、3 项，只修改「异常路径」和「重试参数」两节。
+对着当前代码和测试再核实，更新后写清这次核验范围，不改其他文档，其他未核实节保持 needs-review。
+```
 
 ### 审查 / 状态
 
@@ -92,7 +98,7 @@ node <path-to-skill>/scripts/check-knowledge-docs.mjs [知识区根]
 # 默认知识区根：docs/project-knowledge
 ```
 
-若知识区有 `project-knowledge.config.md` 且含 `成稿禁链模式: <正则>`，脚本会检查成稿是否误链；无该项则跳过。
+扩展配置中可写 `成稿禁链模式: <正则>` 一行；新骨架的表里也可填 `成稿禁链模式` 项，值为正则表达式。脚本会在有有效配置时检查成稿是否误链，无该项则跳过。此检查不是外部网页可用性或真实性的验证。
 
 ---
 
